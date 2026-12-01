@@ -1,0 +1,8 @@
+jobmarket:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      # Set by jobmarket/dbt_runner.py from jobmarket/config.py
+      path: "{{ env_var('JOBMARKET_DB') }}"
+      threads: 1

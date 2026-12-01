@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: jobs
+    description: Data Engineering and AI/ML postings, parsed and enriched, with duplicates flagged.
+    columns:
+      - name: source_id
+        data_tests: [not_null]
+      - name: title
+        data_tests: [not_null]
+      - name: role
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["data_engineering", "ai_ml"]
+      - name: seniority
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["intern", "junior", "senior", "lead", "not stated"]
+      - name: german
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["required", "nice to have", "not mentioned"]
+      - name: country
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Germany", "Other country", "Remote / not stated"]
+      - name: first_seen
+        data_tests: [not_null]
+      - name: is_duplicate
+        data_tests: [not_null]
+
+  - name: job_skills
+    description: One row per posting and skill found in its title, description or tags.
+    columns:
+      - name: skill
+        data_tests: [not_null]
+      - name: category
+        data_tests: [not_null]
+
+  - name: daily_snapshot
+    description: Unique relevant postings live on each fetch day, by role and country.
+    columns:
+      - name: live_postings
+        data_tests: [not_null]

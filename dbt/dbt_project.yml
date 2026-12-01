@@ -1,0 +1,18 @@
+name: jobmarket
+version: "0.2.0"
+profile: jobmarket
+config-version: 2
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "logs"]
+
+models:
+  jobmarket:
+    staging:
+      +materialized: table
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+*.duckdb
+*.duckdb.wal
+
+dbt/target/
+dbt/logs/
+logs/
+dbt/.user.yml

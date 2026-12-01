@@ -1,0 +1,21 @@
+{
+  "_comment": "Skill names must match names in jobmarket/skills.py. Evidence: 'project' = used in a finished project, 'course' = studied, 'listed' = on the resume without a project behind it.",
+  "skills": {
+    "Python": "project",
+    "SQL": "course",
+    "pandas": "project",
+    "scikit-learn": "project",
+    "PyTorch": "project",
+    "Machine learning": "project",
+    "Deep learning": "project",
+    "Statistics": "course",
+    "Embeddings": "project",
+    "RAG": "project",
+    "LLMs": "project",
+    "Flask": "project",
+    "REST APIs": "project",
+    "Git": "project",
+    "DuckDB": "project",
+    "ETL / ELT": "project"
+  }
+}

@@ -1,0 +1,36 @@
+# docker compose up -d
+#   Airflow UI  http://localhost:8080   (local only, no login)
+#   Dashboard   http://localhost:8501
+services:
+  airflow:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: jobmarket:latest
+    command: standalone
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      # Local single-user setup: skip the login page. Do not expose this port to a network.
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/jobmarket/airflow/dags
+    volumes:
+      - ./:/opt/jobmarket
+      - airflow-home:/opt/airflow
+    restart: unless-stopped
+
+  dashboard:
+    image: jobmarket:latest
+    depends_on: [airflow]
+    entrypoint: ["/opt/jobvenv/bin/streamlit"]
+    command: ["run", "app/dashboard.py", "--server.port", "8501", "--server.address", "0.0.0.0", "--server.headless", "true", "--browser.gatherUsageStats", "false"]
+    working_dir: /opt/jobmarket
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - ./:/opt/jobmarket
+    restart: unless-stopped
+
+volumes:
+  airflow-home:
