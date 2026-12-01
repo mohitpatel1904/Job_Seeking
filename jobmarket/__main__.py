@@ -35,17 +35,17 @@ def _stats() -> None:
 
     con = connect(DASHBOARD_DB_PATH, read_only=True)
     print(con.execute(
-        "SELECT role, country, count(*) AS postings, round(avg(CASE german WHEN 'required' THEN 1 ELSE 0 END) * 100) AS pct_german_required "
-        "FROM jobs WHERE NOT is_duplicate GROUP BY role, country ORDER BY role, postings DESC"
+        "SELECT role AS field, count(*) AS postings, round(avg(CASE german WHEN 'required' THEN 1 ELSE 0 END) * 100) AS pct_german_required "
+        "FROM jobs WHERE NOT is_duplicate GROUP BY role ORDER BY postings DESC"
     ).df().to_string(index=False))
-    print("\nTop skills, Germany + remote:")
+    print("\nTop 5 skills per field (Germany):")
     print(con.execute(
         """
         SELECT j.role, s.skill, count(*) AS postings
         FROM job_skills s JOIN jobs j USING (source, source_id)
-        WHERE NOT j.is_duplicate AND j.country <> 'Other country'
+        WHERE NOT j.is_duplicate
         GROUP BY j.role, s.skill
-        QUALIFY row_number() OVER (PARTITION BY j.role ORDER BY count(*) DESC) <= 10
+        QUALIFY row_number() OVER (PARTITION BY j.role ORDER BY count(*) DESC) <= 5
         ORDER BY j.role, postings DESC
         """
     ).df().to_string(index=False))

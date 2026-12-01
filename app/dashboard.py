@@ -15,12 +15,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from jobmarket.config import DASHBOARD_DB_PATH as DB_PATH  # noqa: E402
 from jobmarket.config import PROFILE_PATH  # noqa: E402
-from jobmarket.geo import GERMANY, OTHER, UNSPECIFIED  # noqa: E402
 from jobmarket.roles import ROLE_LABELS  # noqa: E402
 from jobmarket.skills import SKILLS_BY_NAME  # noqa: E402
 from jobmarket.warehouse import connect  # noqa: E402
 
-st.set_page_config(page_title="German job market: DE and AI/ML", layout="wide")
+st.set_page_config(page_title="German tech job market", layout="wide")
 
 
 @st.cache_data(ttl=600)
@@ -60,25 +59,27 @@ if jobs.empty:
     st.warning("The warehouse has no Data Engineering or AI/ML postings yet.")
     st.stop()
 
-st.title("German job market for Data Engineering and AI/ML roles")
+st.title("German tech job market")
 first, last = jobs["first_seen"].min(), jobs["last_seen"].max()
 st.caption(
-    f"{len(jobs):,} unique Data Engineering and AI/ML postings (all countries) seen between {first:%d %b %Y} and {last:%d %b %Y}. "
+    f"{len(jobs):,} unique tech postings in Germany, in {jobs['role'].nunique()} fields, seen between {first:%d %b %Y} and {last:%d %b %Y}. "
     "Source: Arbeitnow job board API (arbeitnow.com)."
 )
 
 with st.sidebar:
-    role_key = st.radio("Role", list(ROLE_LABELS), format_func=ROLE_LABELS.get)
-    countries = [GERMANY, UNSPECIFIED, OTHER]
-    chosen_countries = st.multiselect(
-        "Country (guessed from location)", countries, default=[GERMANY, UNSPECIFIED],
-        help="Arbeitnow also lists jobs in the UK, France, Switzerland and the Netherlands.",
+    counts = jobs["role"].value_counts()
+    fields = [f for f in ROLE_LABELS if f in counts.index]
+    role_key = st.selectbox(
+        "Field", fields, index=fields.index("ai_ml") if "ai_ml" in fields else 0,
+        format_func=lambda f: f"{ROLE_LABELS[f]} ({counts[f]})",
     )
+    if counts[role_key] < 20:
+        st.warning("Fewer than 20 postings in this field so far. Treat the numbers as a rough first look.")
     seniorities = sorted(jobs["seniority"].unique())
     chosen_seniority = st.multiselect("Seniority", seniorities, default=seniorities)
     german_filter = st.radio("German", ["all postings", "German not required"], index=0)
 
-view = jobs[(jobs["role"] == role_key) & (jobs["seniority"].isin(chosen_seniority)) & (jobs["country"].isin(chosen_countries))]
+view = jobs[(jobs["role"] == role_key) & (jobs["seniority"].isin(chosen_seniority))]
 if german_filter == "German not required":
     view = view[view["german"] != "required"]
 view_skills = skills.merge(view[["source", "source_id"]], on=["source", "source_id"])
@@ -115,7 +116,7 @@ with tab_skills:
         )
         .properties(height=max(300, 22 * len(top)))
     )
-    st.altair_chart(chart, use_container_width=True)
+    st.altair_chart(chart, width="stretch")
     by_cat = demand.groupby("category")["postings"].sum().sort_values(ascending=False)
     st.caption("Mentions per category: " + ", ".join(f"{c} {v}" for c, v in by_cat.items()))
 
@@ -142,10 +143,10 @@ with tab_profile:
     left, right = st.columns(2)
     with left:
         st.subheader("Biggest gaps")
-        st.dataframe(gaps.head(12).style.format({"share": "{:.0%}"}), hide_index=True, use_container_width=True)
+        st.dataframe(gaps.head(12).style.format({"share": "{:.0%}"}), hide_index=True, width="stretch")
     with right:
         st.subheader("Skills you already have")
-        st.dataframe(have.style.format({"share": "{:.0%}"}), hide_index=True, use_container_width=True)
+        st.dataframe(have.style.format({"share": "{:.0%}"}), hide_index=True, width="stretch")
 
 with tab_trend:
     if daily["day"].nunique() < 7:
@@ -154,14 +155,13 @@ with tab_trend:
             "of daily runs."
         )
     live = (
-        daily[(daily["role"] == role_key) & (daily["country"].isin(chosen_countries))]
-        .groupby("day", as_index=False)["live_postings"].sum()
+        daily[daily["role"] == role_key].groupby("day", as_index=False)["live_postings"].sum()
     )
     if not live.empty:
         st.subheader("Live postings per day")
         st.altair_chart(
             alt.Chart(live).mark_line(point=True).encode(x=alt.X("day:T", title=None), y=alt.Y("live_postings:Q", title="Postings")),
-            use_container_width=True,
+            width="stretch",
         )
     st.subheader("Skill share by week a posting was first seen")
     picks = st.multiselect("Skills", demand["skill"].tolist(), default=demand["skill"].head(5).tolist())
@@ -182,7 +182,7 @@ with tab_trend:
                 color="skill:N",
                 tooltip=["week:T", "skill", "n", alt.Tooltip("share:Q", format=".0%")],
             ),
-            use_container_width=True,
+            width="stretch",
         )
 
 with tab_table:
@@ -195,6 +195,6 @@ with tab_table:
         table[["title", "company", "location", "seniority", "german", "remote", "first_seen", "days_seen", "url"]]
         .sort_values("first_seen", ascending=False),
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
         column_config={"url": st.column_config.LinkColumn("link", display_text="open")},
     )

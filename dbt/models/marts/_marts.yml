@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: jobs
-    description: Data Engineering and AI/ML postings, parsed and enriched, with duplicates flagged.
+    description: Tech postings in Germany, sorted into 17 fields (jobmarket/roles.py), with duplicates flagged.
     columns:
       - name: source_id
         data_tests: [not_null]
@@ -13,7 +13,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ["data_engineering", "ai_ml"]
+                values: ["backend", "frontend", "fullstack", "mobile", "devops_cloud", "data_analyst", "data_scientist", "data_engineering", "ai_ml", "qa_test", "security", "embedded_robotics", "sap_erp", "it_systems", "solutions_engineering", "ui_ux", "software_general"]
       - name: seniority
         data_tests:
           - accepted_values:
@@ -28,7 +28,7 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: ["Germany", "Other country", "Remote / not stated"]
+                values: ["Germany"]
       - name: first_seen
         data_tests: [not_null]
       - name: is_duplicate

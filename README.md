@@ -1,6 +1,6 @@
 # Job market pipeline
 
-A small data pipeline that collects Data Engineering and AI/ML job postings in Germany every day, stores them in DuckDB, pulls out the skills each posting asks for, and shows the results in a Streamlit dashboard. The dashboard also compares my own skills (in `profile.json`) against what employers ask for.
+A small data pipeline that collects tech job postings in Germany every day, sorts them into 17 fields, stores them in DuckDB, pulls out the skills each posting asks for, and shows the results in a Streamlit dashboard. The dashboard also compares my own skills (in `profile.json`) against what employers in a field ask for.
 
 I built it for two reasons. I wanted to know which skills German employers want for these roles before I move there for my master's, and I wanted a project that covers the data engineering side of my profile (ingestion, scheduling, deduplication, a warehouse, tests). Most of my earlier projects were on the ML side.
 
@@ -29,12 +29,38 @@ Airflow runs these steps every day at 07:00 UTC as one DAG (`airflow/dags/jobmar
 3. `quality_check` looks at the newest fetch before anything is built from it: at least 500 rows, at least half the median of the last seven fetches, every payload parses, and almost no empty titles, companies or descriptions. Results go to the `quality_checks` table. If a check fails, the run stops and yesterday's dashboard stays up.
 4. `dbt build` creates the models and runs their tests (`dbt/models`):
    - `stg_postings` (SQL) has one row per posting, with the first and last day it was seen and the newest version of its payload.
-   - `int_postings_enriched` is a dbt Python model. It keeps only Data Engineering and AI/ML postings (decided from the title) and adds seniority, country, language, whether German is required, the skills found, and a deduplication key. This part is in Python because HTML cleanup and regex matching are much easier to write and test there.
+   - `int_postings_enriched` is a dbt Python model. It sorts each posting into a tech field from its title (see below; non-tech postings are dropped) and adds seniority, country, language, whether German is required, the skills found, and a deduplication key. This part is in Python because HTML cleanup and regex matching are much easier to write and test there.
    - `jobs`, `job_skills` and `daily_snapshot` (SQL) flag duplicates, turn the skills into one row per posting and skill, and count live postings per day.
-   - Tests check not-null columns, allowed values for role, seniority, country and German, one row per posting, skills that point to existing postings, and a warning if the share of relevant postings moves outside 1% to 25%. `dbt source freshness` warns when no new data has arrived for 30 hours.
+   - Tests check not-null columns, allowed values for field, seniority, country and German, one row per posting, skills that point to existing postings, and a warning if German tech postings move outside 5% to 50% of everything fetched. `dbt source freshness` warns when no new data has arrived for 30 hours.
 5. `publish` copies the warehouse to `data/dashboard.duckdb` with DuckDB's `COPY FROM DATABASE`. DuckDB allows only one writing process per file, so the dashboard reads its own copy and never blocks the pipeline.
 
 Since dbt rebuilds every model from `raw_jobs`, a fix to the skill catalog or the title rules applies to all history at once. At a few thousand postings that takes about 12 seconds.
+
+### Fields
+
+`jobmarket/roles.py` sorts titles into 17 fields with ordered rules (first match wins):
+
+| Field | Unique postings in Germany, 30 Nov - 1 Dec 2026 |
+|---|---|
+| IT Systems, Network & Support | 128 |
+| AI / ML Engineer | 76 |
+| Software Engineer (general) | 57 |
+| DevOps / Cloud / Platform | 56 |
+| Embedded, Robotics & Automation | 49 |
+| Backend Developer | 49 |
+| SAP / ERP | 47 |
+| Solutions / Forward-Deployed Engineer | 40 |
+| IT Security | 39 |
+| Full-stack Developer | 38 |
+| Data Engineer | 33 |
+| QA / Test Engineer | 28 |
+| Frontend Developer | 17 |
+| UI / UX Design | 17 |
+| Data Analyst / BI | 15 |
+| Data Scientist | 14 |
+| Mobile Developer | 2 |
+
+Accuracy was measured on hand-labelled titles in `tests/data/`. On 109 titles labelled after the rules were written, the first run got 86.2% right. Most misses were titles a person would also hesitate on ("SAP Functional Director", "Senior Software Engineer (Data & Platform)"). A few general gaps from that run were fixed afterwards, so the 94.5% the tests now report on that file is optimistic; 86% is the fair number until a fresh sample is labelled.
 
 ### Deduplication
 
@@ -78,9 +104,9 @@ I also looked at the Bundesagentur für Arbeit job search API. Its public key is
 
 ## Limits
 
-- Role and seniority come from the title alone. A posting titled "Software Engineer" that is really a data job will be missed.
+- Field and seniority come from the title alone. A posting titled just "Engineer" or "Consultant" gets no field, and a "Software Engineer" who really does data work lands in the general software field.
 - Skill extraction is pattern matching. It counts a skill as soon as it is mentioned, including in "nice to have" lists.
-- Arbeitnow is one board, and it is not only German: on the first run, more than half of the Data Engineering and AI/ML postings were in the UK, France, Switzerland or the Netherlands. The country comes from a guess on the free-text location (`jobmarket/geo.py`), and a town that is on neither list is counted as German. Only about 30 Data Engineering and 110 AI/ML postings per day are in Germany, so a second source would help a lot.
+- Arbeitnow is one board, and it is not only German: about half of its postings are in the UK, France, Switzerland or the Netherlands. Only postings guessed to be in Germany are analysed (`jobmarket/geo.py`; a town on neither list counts as German, "remote" without a country is left out). Some fields are thin: on 1 Dec 2026 there were 2 mobile, 14 data scientist and 15 data analyst postings in Germany, against 128 in IT systems. A second source would help most.
 
 ## Tests
 

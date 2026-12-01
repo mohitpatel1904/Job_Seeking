@@ -1,5 +1,5 @@
--- The first run kept about 6% of all postings as Data Engineering or AI/ML.
--- Far outside 1% to 25% means the title rules or the source broke.
+-- On 30 Nov - 1 Dec 2026, German tech postings were about 20% of everything Arbeitnow listed.
+-- Far outside 5% to 50% means the title rules, the country guess or the source broke.
 -- Skipped when there are fewer than 1,000 postings (tests and first runs).
 {{ config(severity = 'warn') }}
 
@@ -12,4 +12,4 @@ with counts as (
 select *, relevant / all_postings as share
 from counts
 where all_postings >= 1000
-  and (relevant / all_postings < 0.01 or relevant / all_postings > 0.25)
+  and (relevant / all_postings < 0.05 or relevant / all_postings > 0.50)
