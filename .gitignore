@@ -5,6 +5,9 @@ __pycache__/
 /data/
 *.duckdb
 *.duckdb.wal
+# The online app reads this small snapshot from the repo (jobmarket/snapshot.py).
+!/deploy/market.duckdb
+deploy/*.tmp
 
 dbt/target/
 dbt/logs/

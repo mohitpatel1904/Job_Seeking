@@ -1,12 +1,13 @@
 """Command line entry point.
 
-    python -m jobmarket run         collect + load + check + transform + publish (the daily run)
+    python -m jobmarket run         collect + load + check + transform + publish + snapshot (the daily run)
     python -m jobmarket collect     fetch and write raw files
     python -m jobmarket load        load new raw files into DuckDB
     python -m jobmarket check       data quality checks on the newest fetch of each source
     python -m jobmarket transform   dbt build (models + tests)
     python -m jobmarket freshness   dbt source freshness (warns after 30 h without new data)
     python -m jobmarket publish     copy the warehouse to the file the dashboard reads
+    python -m jobmarket snapshot    write deploy/market.duckdb, the small copy the online app reads
     python -m jobmarket stats       print a short summary
 
 Airflow runs the same steps as separate tasks (airflow/dags/jobmarket_daily.py).
@@ -98,7 +99,7 @@ def transform_step() -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="jobmarket")
-    parser.add_argument("command", choices=["run", "collect", "load", "check", "transform", "freshness", "publish", "stats"])
+    parser.add_argument("command", choices=["run", "collect", "load", "check", "transform", "freshness", "publish", "snapshot", "stats"])
     parser.add_argument("--source", action="append", choices=list(SOURCES), help="repeatable; default is all sources")
     parser.add_argument("--max-pages", type=int, default=100)
     args = parser.parse_args(argv)
@@ -124,6 +125,10 @@ def main(argv: list[str] | None = None) -> int:
         from .dbt_runner import publish
 
         publish()
+    elif args.command == "snapshot":
+        from .snapshot import export_snapshot
+
+        export_snapshot()
     elif args.command == "run":
         collected = collect_step(sources, args.max_pages)
         load_step()
@@ -132,6 +137,9 @@ def main(argv: list[str] | None = None) -> int:
         from .dbt_runner import publish
 
         publish()
+        from .snapshot import export_snapshot
+
+        export_snapshot()
         if len(collected) < len(sources):
             return 1
     return 0

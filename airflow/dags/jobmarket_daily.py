@@ -1,6 +1,6 @@
 """Daily job-market pipeline.
 
-collect -> load -> quality_check -> dbt_build -> publish
+collect -> load -> quality_check -> dbt_build -> publish -> snapshot
                                             \\-> source_freshness (warning only)
 
 Each step runs the project CLI inside its own virtualenv (/opt/jobvenv), so dbt and the
@@ -35,6 +35,9 @@ with DAG(
     quality_check = step("quality_check", "check", retries=0)
     dbt_build = step("dbt_build", "transform")
     publish = step("publish", "publish")
+    # Writes deploy/market.duckdb for the online app. Committing and pushing it stays a manual step.
+    snapshot = step("snapshot", "snapshot")
     freshness = step("source_freshness", "freshness", retries=0, trigger_rule="all_done")
 
     collect >> load >> quality_check >> dbt_build >> [publish, freshness]
+    publish >> snapshot
