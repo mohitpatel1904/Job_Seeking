@@ -27,3 +27,7 @@ from jobmarket.geo import GERMANY, OTHER, UNSPECIFIED, guess_country
 )
 def test_guess_country(location, expected):
     assert guess_country(location) == expected
+
+
+def test_rennes_is_france():
+    assert guess_country("Rennes") == OTHER

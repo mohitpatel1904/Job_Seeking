@@ -68,7 +68,7 @@ The same job is often posted again under a new id, or with a different gender ta
 
 ### Skill extraction
 
-`jobmarket/skills.py` has about 75 skills, each with English and German patterns (for example "Datenmodellierung" counts as data modelling and "maschinellem Lernen" as machine learning). The patterns use custom word boundaries so that "Sparkasse" is not Spark, "MySQL" is not SQL and "Auftrag" is not RAG. The tests in `tests/test_skills.py` cover these cases.
+`jobmarket/skills.py` has 203 skills in 28 categories, covering every field the pipeline sorts postings into: languages, frontend, backend, mobile, DevOps, IT systems, SAP, security, testing, embedded, design, analytics and the data and AI skills. Each has English and German patterns (for example "Datenmodellierung" counts as data modelling, "SPS-Programmierung" as PLC and "Testfälle" as manual testing). The patterns use custom word boundaries so that "Sparkasse" is not Spark, "MySQL" is not SQL and "Auftrag" is not RAG. Some words needed extra rules: "react quickly" is not React, "SWIFT payments" is not Swift, "spring 2027" is not Spring, "you excel at" is not Excel, and "embedded in our team" is not embedded systems. The tests in `tests/test_skills.py` cover these cases, including several false matches found by reading real postings.
 
 German requirement is marked as `required` when the posting asks for German (in either language) or is itself written in German, `nice to have` when it says German is a plus, and `not mentioned` otherwise.
 

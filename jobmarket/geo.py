@@ -21,7 +21,7 @@ _GERMAN = re.compile(
 _FOREIGN = re.compile(
     r"\b(uk|united\s+kingdom|england|scotland|wales|london|manchester|bristol|cambridge|oxford|edinburgh|glasgow|"
     r"leeds|birmingham|newcastle|bracknell|farringdon|"
-    r"france|paris|lyon|marseille|nantes|lille|toulouse|bordeaux|carquefou|"
+    r"france|paris|lyon|marseille|nantes|lille|toulouse|bordeaux|carquefou|rennes|strasbourg|montpellier|grenoble|rouen|reims|nice|sophia\s+antipolis|"
     r"netherlands|nederland|amsterdam|rotterdam|utrecht|leiden|eindhoven|den\s+haag|the\s+hague|"
     r"switzerland|schweiz|suisse|z(ü|ue|u)rich|bern|basel|lugano|geneva|gen(è|e)ve|lausanne|zug|"
     r"austria|(ö|oe)sterreich|wien|vienna|graz|linz|salzburg|"
