@@ -47,3 +47,63 @@ models:
     columns:
       - name: live_postings
         data_tests: [not_null]
+
+  - name: field_skill_demand
+    description: >
+      One row per field and skill. Unique German tech postings live in the last 30 days
+      (last_seen within 30 days of the newest fetch), duplicates left out.
+    columns:
+      - name: role
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["backend", "frontend", "fullstack", "mobile", "devops_cloud", "data_analyst", "data_scientist", "data_engineering", "ai_ml", "qa_test", "security", "embedded_robotics", "sap_erp", "it_systems", "solutions_engineering", "ui_ux", "software_general"]
+      - name: skill
+        data_tests: [not_null]
+      - name: category
+        data_tests: [not_null]
+      - name: postings
+        description: Postings in the field that name the skill.
+        data_tests: [not_null]
+      - name: role_postings
+        description: All postings in the field, the same number as field_summary.postings.
+        data_tests: [not_null]
+      - name: share
+        description: postings / role_postings, from 0 to 1.
+        data_tests: [not_null]
+      - name: rank_in_role
+        description: 1 is the most asked-for skill in the field; ties broken by skill name.
+        data_tests: [not_null]
+
+  - name: field_summary
+    description: >
+      One row per field, same window and filters as field_skill_demand.
+      pct_* columns are percentages from 0 to 100. median_days_online counts days
+      from the posting date (or first fetch, if earlier) to the last fetch it was in.
+      top_skills lists the 10 most asked-for skills, separated by ", ".
+    columns:
+      - name: role
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["backend", "frontend", "fullstack", "mobile", "devops_cloud", "data_analyst", "data_scientist", "data_engineering", "ai_ml", "qa_test", "security", "embedded_robotics", "sap_erp", "it_systems", "solutions_engineering", "ui_ux", "software_general"]
+      - name: postings
+        data_tests: [not_null]
+      - name: pct_german_required
+        data_tests: [not_null]
+      - name: pct_remote
+        data_tests: [not_null]
+      - name: pct_intern
+        data_tests: [not_null]
+      - name: pct_junior
+        data_tests: [not_null]
+      - name: pct_senior
+        data_tests: [not_null]
+      - name: pct_lead
+        data_tests: [not_null]
+      - name: pct_not_stated
+        data_tests: [not_null]
+      - name: median_days_online
+        data_tests: [not_null]

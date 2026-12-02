@@ -96,3 +96,33 @@ def test_quality_fails_on_empty_titles(tmp_path, monkeypatch):
     load_raw(con, raw)
     with pytest.raises(quality.QualityError, match="empty_title_share"):
         quality.check_latest(con, "arbeitnow")
+
+
+def test_field_profile_tables(warehouse):
+    raw, db = warehouse
+    # last seen 40 days before the newest fetch, so outside the 30-day window
+    old = _job("old-1", "Data Engineer", company="Old Corp", desc="<p>Java and Kafka.</p>")
+    # same job as de-1 (same dedup_key) first seen long ago: jobs marks de-1 as its duplicate,
+    # but inside the window de-1 is the live copy and must still count once
+    first_copy = _job("de-0", "Data Engineer (m/w/d)")
+    _write(raw, "2026-10-20", "060000", [old, first_copy])
+    con = connect(db)
+    load_raw(con, raw)
+    con.close()
+    run_dbt(["build"], db_path=db)
+
+    con = connect(publish(db_path=db, target=db.with_name("dash.duckdb")), read_only=True)
+    summary = {r[0]: r[1:] for r in con.execute(
+        "SELECT role, postings, pct_german_required, top_skills FROM field_summary"
+    ).fetchall()}
+    assert set(summary) == {"ai_ml", "data_engineering"}
+    assert summary["data_engineering"][0] == 1  # de-1 once; de-2 is a repost; old-1 and de-0 are too old
+    assert summary["ai_ml"][1] == 100.0
+    assert "Python" in summary["data_engineering"][2] and "Kafka" not in summary["data_engineering"][2]
+
+    row = con.execute(
+        "SELECT postings, role_postings, share, rank_in_role FROM field_skill_demand "
+        "WHERE role = 'data_engineering' AND skill = 'Python'"
+    ).fetchone()
+    assert row[:3] == (1, 1, 1.0) and row[3] >= 1
+    assert con.execute("SELECT count(*) FROM field_skill_demand WHERE skill = 'Kafka'").fetchone()[0] == 0

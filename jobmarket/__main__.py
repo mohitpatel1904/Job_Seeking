@@ -49,6 +49,11 @@ def _stats() -> None:
         ORDER BY j.role, postings DESC
         """
     ).df().to_string(index=False))
+    print("\nField profiles, last 30 days (field_summary):")
+    print(con.execute(
+        "SELECT role, postings, pct_german_required AS german_req, pct_remote AS remote, pct_junior AS junior, "
+        "pct_senior AS senior, median_days_online AS days_online FROM field_summary ORDER BY postings DESC"
+    ).df().to_string(index=False))
 
 
 def collect_step(sources: list[str], max_pages: int) -> list[str]:
