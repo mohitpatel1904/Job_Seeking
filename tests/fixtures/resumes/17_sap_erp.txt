@@ -1,0 +1,22 @@
+---
+expected: sap_erp
+note: SAP FI/CO consultant working on S/4HANA migrations
+---
+Claudia Neumann
+SAP FI/CO Consultant
+
+Professional Experience
+SAP FI/CO Consultant, Merkur Consulting GmbH, Mannheim, 2019 - present
+- Lead consultant in three SAP S/4HANA migration projects for mid-sized manufacturers
+- Customizing of SAP FI and CO, asset accounting and cost centre accounting
+- Wrote functional specs for ABAP developers and tested the reports
+- Trained key users and supported go-live and hypercare
+
+ERP Key User, Rotor Maschinenbau AG, 2016 - 2019
+- Finance key user for SAP ECC, monthly closing and reporting in Excel
+
+Skills
+SAP FI, SAP CO, SAP S/4HANA, SAP ECC, ABAP (reading), SAP Fiori, ERP, Excel, Jira
+
+Education
+B.A. Business Administration, Universität Mannheim, 2016

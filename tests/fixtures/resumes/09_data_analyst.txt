@@ -1,0 +1,26 @@
+---
+expected: data_analyst
+note: BI analyst with SQL, Power BI and Excel
+---
+Hannah Schulte
+Data Analyst
+
+PROFILE
+Data analyst turning sales and supply data into reports that managers actually read.
+
+WORK EXPERIENCE
+Data Analyst | Grünhof Handels GmbH | Düsseldorf | 2021 - present
+- Build and maintain 30 Power BI dashboards for sales, stock and supplier performance
+- Write SQL queries on the Snowflake data warehouse and model data for reporting
+- Automated the weekly Excel reporting pack, saving the controlling team one day a week
+- Run data quality checks on master data and track KPIs with the business teams
+- Analysed A/B tests for the online shop together with marketing
+
+Junior Business Analyst | Medica Services | 2019 - 2021
+- Excel and SQL reports on patient volumes, first Tableau dashboards
+
+SKILLS
+SQL, Power BI, DAX, Excel, Tableau, Python (pandas), Snowflake, data modelling, reporting
+
+EDUCATION
+B.Sc. Business Administration with Statistics minor, Universität Münster, 2019

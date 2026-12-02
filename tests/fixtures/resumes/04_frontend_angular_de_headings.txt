@@ -1,0 +1,28 @@
+---
+expected: frontend
+note: Angular frontend developer, English text under German headings
+---
+Jonas Vogt
+Frontend-Entwickler
+
+Kurzprofil
+Frontend developer with four years of Angular experience in insurance and banking projects.
+
+Berufserfahrung
+Frontend Developer | Rheinland Versicherung AG | 2022 - heute
+- Built the online claims form in Angular and TypeScript with RxJS
+- Migrated an AngularJS app to Angular 16 together with two colleagues
+- Wrote reusable UI components with HTML and SCSS following the corporate design system
+- Added Cypress end-to-end tests to the CI/CD pipeline in GitLab
+
+Werkstudent Webentwicklung | Pixelhaus Köln | 2020 - 2022
+- JavaScript and CSS work on customer websites, accessibility fixes
+
+Kenntnisse
+Angular, TypeScript, JavaScript, RxJS, HTML, CSS, SCSS, Cypress, Git, Jira
+
+Ausbildung
+B.Sc. Wirtschaftsinformatik, TH Köln, 2022
+
+Sprachen
+Deutsch (Muttersprache), Englisch (C1)

@@ -1,0 +1,23 @@
+---
+expected: mobile
+note: Android and iOS mobile developer, Kotlin and Swift
+---
+Tomasz Wieczorek
+Mobile Developer (Android and iOS)
+
+Experience
+Android Developer @ Stadtrad Mobility GmbH (2021 - present)
+- Lead developer of the bike-sharing Android app in Kotlin with Jetpack Compose, 800k installs
+- Shared business logic with the iOS app using Kotlin Multiplatform
+- Set up CI/CD with Fastlane and GitHub Actions, releases every two weeks
+- Added Firebase crash reporting and cut the crash rate below 0.3%
+
+iOS Developer @ Appwerk Leipzig (2018 - 2021)
+- Built two iOS apps in Swift and SwiftUI for retail clients
+- Integrated REST APIs and offline storage
+
+Skills
+Kotlin, Swift, Android SDK, Jetpack Compose, SwiftUI, iOS, Flutter (basic), Git, CI/CD
+
+Education
+B.Sc. Computer Science, AGH Kraków, 2018

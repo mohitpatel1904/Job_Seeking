@@ -1,0 +1,22 @@
+---
+expected: embedded_robotics
+note: embedded and robotics engineer, C and C++, ROS, microcontrollers
+---
+Jan Kowalczyk
+Embedded Software Engineer
+
+Experience
+Embedded Software Engineer - Feldmann Robotics GmbH - Augsburg - 2020 - present
+- Write embedded C and C++ firmware for ARM Cortex-M microcontrollers running FreeRTOS
+- Develop ROS 2 nodes for sensor fusion of lidar, IMU and wheel odometry on a mobile robot
+- Bring up new PCB designs with the electrical engineering team, CAN and EtherCAT communication
+- Wrote simulation tests in Gazebo and hardware-in-the-loop tests
+
+Working Student Automation - Kessler Anlagenbau - 2018 - 2020
+- PLC programming with Siemens TIA Portal, control engineering for conveyor lines
+
+Skills
+C, C++, Python, embedded systems, microcontrollers, RTOS, ROS, robotics, sensor fusion, CAN, PLC, MATLAB / Simulink, Linux, Git
+
+Education
+M.Sc. Mechatronics, Universität Stuttgart, 2020

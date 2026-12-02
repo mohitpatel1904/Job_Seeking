@@ -1,0 +1,28 @@
+---
+expected: devops_cloud
+note: DevOps engineer on AWS with Terraform and Kubernetes
+---
+Daniel Okafor
+DevOps Engineer
+
+Summary
+DevOps engineer who builds cloud platforms that developers like to use.
+
+Experience
+DevOps Engineer | Brückenwerk Digital GmbH | Frankfurt | 2020 - present
+- Run 40 services on AWS EKS Kubernetes clusters managed with Terraform and Helm
+- Built CI/CD pipelines in GitLab CI with automated canary releases through Argo CD
+- Set up observability with Prometheus, Grafana and Loki, wrote the on-call runbooks
+- Automated server setup with Ansible and Bash, hardened Linux images
+- Cut the monthly AWS bill by 28% with rightsizing and spot instances
+
+System Administrator | Weserland IT Services | 2017 - 2020
+- Managed Linux servers, VMware virtualization and networking (VLANs, VPN, DNS)
+- Wrote Python and shell scripts for backups and monitoring
+
+Skills
+AWS, Terraform, Kubernetes, Helm, Docker, GitLab CI, Argo CD, Ansible, Prometheus, Grafana, Linux, Bash, Python, networking
+
+Certifications
+AWS Certified Solutions Architect - Associate
+Certified Kubernetes Administrator (CKA)

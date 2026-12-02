@@ -1,0 +1,26 @@
+---
+expected: backend
+note: Go and Python backend engineer, skills section first, distributed systems focus
+---
+Priya Raman
+Senior Backend Engineer - Berlin
+
+Technical Skills
+Languages: Go, Python, SQL
+Systems: distributed systems, gRPC, REST APIs, event-driven messaging with NATS
+Data: PostgreSQL, Redis, Elasticsearch
+Infrastructure: AWS (ECS, Lambda, S3), Docker, Terraform, OpenTelemetry
+
+Work Experience
+Senior Backend Engineer, Fernwerk Mobility GmbH, Berlin, 2022 - present
+- Own the trip pricing service written in Go, 4,000 requests per second at p99 under 40 ms
+- Split a Python monolith into gRPC services and defined the service contracts
+- Introduced distributed tracing with OpenTelemetry and cut incident time by half
+- Led the software architecture review for the new booking platform
+
+Backend Engineer, Kalea Payments, Bangalore, 2018 - 2022
+- Built payment reconciliation APIs in Python and Flask on PostgreSQL
+- Wrote object-oriented domain models and did code reviews for a team of six
+
+Education
+B.Tech. Information Technology, VIT Vellore, 2018

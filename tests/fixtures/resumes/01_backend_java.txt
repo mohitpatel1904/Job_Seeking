@@ -1,0 +1,28 @@
+---
+expected: backend
+note: Java and Spring backend developer, classic order (summary, experience, skills, education)
+---
+Lukas Brenner
+Backend Developer
+Hamburg, Germany | lukas.brenner@example.com
+
+SUMMARY
+Backend developer with five years of experience building order and payment services in Java.
+
+EXPERIENCE
+Backend Developer | Nordhafen Logistik GmbH | 03/2021 - present
+- Built and run 12 microservices in Java 17 and Spring Boot that handle 2 million shipment events a day
+- Moved order processing from a nightly batch to Kafka streams, cutting delay from hours to seconds
+- Designed the PostgreSQL schema for the billing service and tuned slow queries
+- Added Redis caching and REST APIs for the partner portal
+- Deployed services with Docker and Kubernetes, with Prometheus and Grafana dashboards
+
+Junior Java Developer | Kontor Software AG | 08/2019 - 02/2021
+- Maintained a Spring MVC monolith and split the invoice module into its own service
+- Wrote unit tests with JUnit and Mockito, raising coverage from 40% to 75%
+
+SKILLS
+Java, Kotlin, Spring Boot, Hibernate, PostgreSQL, Redis, Kafka, RabbitMQ, Docker, Kubernetes, Git, Jenkins CI/CD, Linux
+
+EDUCATION
+B.Sc. Computer Science, Universität Bremen, 2019

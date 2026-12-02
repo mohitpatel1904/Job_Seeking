@@ -1,0 +1,24 @@
+---
+expected: qa_test
+note: QA engineer with manual and automated testing
+---
+Katarina Novak
+QA Engineer
+
+Experience
+QA Engineer, Hanse Fintech GmbH, Hamburg, 2021 - present
+- Own test automation for the banking app: Playwright for web, Appium for mobile
+- Write API tests with Postman and REST Assured, run in the CI/CD pipeline
+- Plan regression and manual testing for every release, write test cases in Xray
+- Introduced BDD with Cucumber so product owners can read the test scenarios
+- Ran performance tests with JMeter before the year-end peak
+
+Software Tester, Testlab Nord, 2018 - 2021
+- Manual testing of web shops, bug reports in Jira
+- First Selenium test suite in Java
+
+Skills
+Test automation, Playwright, Selenium, Appium, Cypress, API testing, manual testing, BDD, JMeter, Java, TypeScript, Jira
+
+Certifications
+ISTQB Certified Tester Foundation Level

@@ -1,0 +1,26 @@
+---
+expected: security
+note: security analyst, SOC and SIEM, ISO 27001
+---
+Marco Albrecht
+IT Security Analyst
+
+Summary
+Security analyst with a SOC and incident response background, now working on ISMS and cloud security.
+
+Experience
+IT Security Analyst | Mittelrhein Bank AG | 2021 - present
+- Run the ISO 27001 ISMS together with the CISO and prepare internal audits
+- Handle security incidents and lead incident response for phishing and malware cases
+- Manage the vulnerability management process with Tenable and track fixes with IT
+- Review identity and access management roles in Entra ID
+
+SOC Analyst | SecureOps GmbH | 2018 - 2021
+- Monitored alerts in Splunk SIEM and Microsoft Defender EDR in a 24/7 SOC
+- Wrote threat detection rules, did threat hunting and first penetration testing with Burp Suite
+
+Skills
+SIEM (Splunk), SOC, incident response, threat detection, EDR, vulnerability management, ISO 27001, penetration testing, IAM, firewalls, Python
+
+Certifications
+CompTIA Security+, OSCP

@@ -1,0 +1,24 @@
+---
+expected: fullstack
+note: full-stack TypeScript and Node.js with React and PostgreSQL
+---
+Elif Demir
+Full-Stack Developer
+Cologne, Germany
+
+EXPERIENCE
+Full-Stack Developer, Kraftwerk Commerce GmbH, 2021 - present
+- Build features end to end: React and TypeScript on the frontend, Node.js and NestJS on the backend
+- Designed PostgreSQL tables and GraphQL APIs for the product catalogue
+- Run the services in Docker on AWS, with CI/CD in GitHub Actions
+- Introduced Next.js for the shop pages and cut page load time by 35%
+
+Software Developer, Lumen Apps, 2019 - 2021
+- Built internal tools with Vue and Express on MongoDB
+- Wrote REST APIs and unit tests
+
+SKILLS
+TypeScript, JavaScript, React, Next.js, Node.js, NestJS, GraphQL, PostgreSQL, MongoDB, Docker, AWS, Git
+
+EDUCATION
+M.Sc. Computer Science, Universität zu Köln, 2019
