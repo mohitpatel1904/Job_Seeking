@@ -5,3 +5,4 @@ streamlit>=1.40
 altair>=5
 pytest>=8
 dbt-duckdb>=1.9
+pypdf>=5.0
