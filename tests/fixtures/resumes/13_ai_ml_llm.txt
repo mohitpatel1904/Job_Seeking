@@ -1,0 +1,26 @@
+---
+expected: ai_ml
+note: ML engineer working on LLMs, RAG and agents, projects before experience
+---
+Nadia Benali
+Machine Learning Engineer
+
+Projects
+Contract assistant: RAG system over 50,000 legal documents using LangChain, embeddings and a Qdrant vector database
+Agent evaluation harness: LLM evaluation suite with 400 test cases for a customer-support AI agent
+
+Experience
+Machine Learning Engineer | Lexwerk AI GmbH | Munich | 2022 - present
+- Fine-tuning of open LLMs with PyTorch and Hugging Face for German legal text
+- Built RAG pipelines and AI agents with tool calling, served with FastAPI on AWS
+- Wrote prompt engineering guidelines and automated LLM evaluation in CI
+- Deployed models with Docker and tracked experiments in MLflow
+
+Working Student, NLP | Sprachwerk Research | 2020 - 2022
+- Trained text classification models with deep learning (PyTorch, transformers)
+
+Skills
+Python, PyTorch, Hugging Face, LLMs, RAG, LangChain, embeddings, vector databases, NLP, machine learning, FastAPI, Docker, AWS
+
+Education
+M.Sc. Informatics, Technische Universität München, 2022

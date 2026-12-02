@@ -1,0 +1,17 @@
+---
+expected: none
+enough_information: false
+note: very thin resume with almost no skills, should not get a field
+---
+Alex Morgan
+Berlin
+
+About me
+Motivated and reliable team player looking for a new challenge. Good communication skills and a quick learner.
+
+Experience
+Sales Assistant, City Fashion Store, 2022 - present
+- Served customers and handled the cash register
+
+Education
+Abitur, Gymnasium Berlin-Mitte, 2021

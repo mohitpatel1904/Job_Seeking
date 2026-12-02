@@ -1,0 +1,29 @@
+---
+expected: frontend
+note: React and TypeScript frontend developer, projects section, design system work
+---
+Mara Lindqvist
+Frontend Developer | Munich
+
+Profile
+Frontend developer who cares about fast, accessible interfaces and clean component libraries.
+
+Professional Experience
+Frontend Developer - Alpenblick Media GmbH - 2021 - present
+- Rebuilt the customer dashboard in React and TypeScript with Next.js server rendering
+- Built and documented the company design system in Storybook, used by four product teams
+- Raised the Lighthouse accessibility score from 68 to 97 (WCAG 2.1 AA)
+- Set up end-to-end tests with Playwright and component tests with Jest
+
+Junior Web Developer - Studio Kranich - 2019 - 2021
+- Built marketing pages in HTML, CSS and JavaScript, later moved them to Vue
+- Worked closely with designers in Figma
+
+Projects
+Open-source date picker for React, 1,200 GitHub stars, written in TypeScript with Redux state
+
+Skills
+React, TypeScript, JavaScript, Next.js, Vue, HTML5, CSS3, Tailwind, Redux, Webpack, Vite, Playwright, Jest, Git
+
+Education
+B.A. Media Informatics, Hochschule München, 2019

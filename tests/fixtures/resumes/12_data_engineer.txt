@@ -1,0 +1,23 @@
+---
+expected: data_engineering
+note: data engineer with Spark, Airflow, dbt and a warehouse
+---
+Rahul Menon
+Data Engineer, Berlin
+
+Experience
+Data Engineer at Spreewald Energy GmbH, 2022 - present
+- Build batch and streaming ETL pipelines with Python, Spark and Kafka on Databricks
+- Orchestrate 120 daily jobs in Airflow and model the warehouse with dbt in Snowflake
+- Defined data quality checks and data contracts for the finance and trading teams
+- Designed the lakehouse layout on Azure Data Lake with Delta tables
+
+Junior Data Engineer at Tellus Analytics, 2020 - 2022
+- SQL data modelling and ELT jobs on PostgreSQL and BigQuery
+- Wrote CI/CD for dbt projects in GitHub Actions
+
+Skills
+Python, SQL, Spark, Kafka, Airflow, dbt, Databricks, Snowflake, BigQuery, PostgreSQL, Azure, Docker, Git
+
+Education
+M.Sc. Data Science, Universität Potsdam, 2020

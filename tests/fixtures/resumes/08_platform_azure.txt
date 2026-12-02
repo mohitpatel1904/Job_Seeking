@@ -1,0 +1,20 @@
+---
+expected: devops_cloud
+note: cloud platform engineer on Azure, education first, no name line at the top
+---
+Education
+M.Sc. Informatics, Technische Universität Dresden, 2020
+
+Professional Experience
+Cloud Platform Engineer, Saxonia Energie AG, 2021 - present
+- Build the internal developer platform on Azure with AKS, Terraform and Azure DevOps pipelines
+- Introduced GitOps with Flux and Helm charts for all 25 product teams
+- Set up Azure networking, private endpoints and firewall rules together with the security team
+- Built monitoring with Azure Monitor, Prometheus and Grafana and defined SLOs
+
+Site Reliability Engineer (working student), Elbcloud GmbH, 2019 - 2021
+- Automated Linux server setup with Ansible, wrote Python tooling for incident reports
+- Ran Docker workloads and helped migrate them to Kubernetes
+
+Tech Stack
+Azure, AKS, Kubernetes, Terraform, Helm, Docker, Azure DevOps, CI/CD, Ansible, Python, PowerShell, Linux, networking

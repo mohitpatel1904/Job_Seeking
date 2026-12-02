@@ -1,0 +1,19 @@
+---
+expected: data_analyst
+note: no experience or projects section, skills only appear in a skills list
+---
+Aylin Kaya
+Junior Data Analyst | Stuttgart
+
+Summary
+Recent graduate looking for a first role in data analysis and business intelligence.
+
+Skills
+SQL, Excel (pivot tables, Power Query), Power BI, Tableau, Python, pandas, Google Analytics, reporting and dashboards, data quality checks, statistics
+
+Education
+B.Sc. Wirtschaftsinformatik, Hochschule Esslingen, 2025
+Thesis: dashboard for sales KPIs of a medium-sized retailer
+
+Languages
+German (C1), Turkish (native), English (C1)

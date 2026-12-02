@@ -1,0 +1,24 @@
+---
+expected: data_scientist
+note: data scientist with statistics, machine learning and experiments
+---
+Dr. Felix Hartmann
+Data Scientist
+
+Experience
+Data Scientist, Rheinmarkt Online GmbH, Mainz, 2021 - present
+- Built churn and demand forecasting models in Python with scikit-learn and XGBoost
+- Designed and evaluated A/B tests for pricing, using Bayesian statistics
+- Worked with SQL and dbt models in BigQuery to prepare features
+- Presented results to product managers and wrote decision memos
+
+Research Associate, Johannes Gutenberg-Universität Mainz, 2017 - 2021
+- Statistical modelling of survey data in R and Python, three peer-reviewed papers
+- Taught an introductory machine learning course
+
+Skills
+Python, R, SQL, pandas, scikit-learn, statistics, machine learning, A/B testing, BigQuery, dbt, Git
+
+Education
+Ph.D. Statistics, Johannes Gutenberg-Universität Mainz, 2021
+M.Sc. Mathematics, Universität Heidelberg, 2017

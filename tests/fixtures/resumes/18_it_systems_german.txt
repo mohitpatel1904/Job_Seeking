@@ -1,0 +1,30 @@
+---
+expected: it_systems
+language: de
+note: German-language resume, Fachinformatiker für Systemintegration
+---
+Lebenslauf
+Stefan Krüger
+Fachinformatiker für Systemintegration
+Nürnberg
+
+Berufserfahrung
+Systemadministrator | Frankenwerk Stadtwerke GmbH | 06/2020 - heute
+- Betreuung von 600 Arbeitsplätzen mit Windows 11 und Microsoft 365
+- Verwaltung von Active Directory, Gruppenrichtlinien und Benutzerkonten
+- Geräteverwaltung mit Intune und Softwareverteilung
+- Planung und Betrieb des Netzwerks: Switches, VLANs, Firewalls und VPN
+- Virtualisierung mit VMware vSphere, Datensicherung mit Veeam
+- 2nd-Level-Support im Ticketsystem nach ITIL
+
+IT-Support (Ausbildung) | Datenhaus Fürth | 2017 - 2020
+- 1st-Level-Support, Einrichtung von Arbeitsplätzen und Druckern
+
+IT-Kenntnisse
+Windows Server, Active Directory, Microsoft 365, Intune, VMware, Netzwerktechnik, Firewalls, PowerShell, Linux (Grundlagen)
+
+Ausbildung
+Ausbildung zum Fachinformatiker für Systemintegration, IHK Nürnberg, 2020
+
+Sprachen
+Deutsch (Muttersprache), Englisch (B2)
