@@ -1,0 +1,62 @@
+/* Small additions on top of the Streamlit theme in .streamlit/config.toml. */
+
+/* Narrower reading column on wide screens. */
+.stMainBlockContainer { max-width: 1080px; padding-top: 3rem; }
+
+/* Serif headings come from the theme; Georgia is the fallback if Google Fonts is blocked. */
+h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif !important; }
+h1 { letter-spacing: -0.01em; }
+
+/* Small uppercase section labels. */
+.kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5B6470;
+  margin: 1.6rem 0 0.2rem 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #E4DFD6;
+}
+
+.lede { font-size: 1.05rem; color: #1F2A37; max-width: 44rem; }
+
+/* One quiet note, used instead of coloured alert boxes. */
+.note {
+  border-left: 3px solid #C9C3B8;
+  padding: 0.4rem 0 0.4rem 0.9rem;
+  color: #5B6470;
+  margin: 0.4rem 0 0.8rem 0;
+}
+.note-gap { border-left-color: #B4533C; }
+
+/* Best field: name with a short ochre rule under it. */
+.best-field h2 { margin-bottom: 0.1rem; padding-bottom: 0; }
+.best-rule { width: 3rem; height: 3px; background: #B8862B; margin: 0.3rem 0 0.8rem 0; }
+
+/* Metric labels in small caps style, values in ink. */
+[data-testid="stMetricLabel"] p {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5B6470;
+}
+[data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; }
+
+/* Job matches as a plain list with hairlines. */
+.jobs { list-style: none; padding: 0; margin: 0; }
+.jobs li { border-top: 1px solid #E4DFD6; padding: 0.8rem 0; margin: 0; }
+.jobs li:last-child { border-bottom: 1px solid #E4DFD6; }
+.job-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.job-title { font-weight: 600; }
+.job-title a { color: #1F2A37; text-decoration: none; border-bottom: 1px solid #C9C3B8; }
+.job-title a:hover { color: #1F6F6B; border-bottom-color: #1F6F6B; }
+.job-score { color: #1F6F6B; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.job-where { color: #5B6470; font-size: 0.9rem; }
+.job-reason { font-size: 0.92rem; margin-top: 0.3rem; }
+.job-skills { font-size: 0.88rem; margin-top: 0.25rem; color: #5B6470; }
+.has { color: #1F6F6B; }
+.gap { color: #A14A35; }
+
+/* Tabs: ink text, teal underline only on the active tab. */
+.stTabs [data-baseweb="tab"] p { font-size: 0.95rem; }
